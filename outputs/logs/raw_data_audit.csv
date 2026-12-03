@@ -1,0 +1,9 @@
+class_index,class_name,label,raw_onedrive_valid,team_sessions_valid,total_valid,unique_images,near_duplicate_files,corrupted_files,target,gap,corrupted_paths
+0,paper,Blue Bin - Paper & Cardboard,107,19,126,126,0,0,150,24,
+1,plastic,Yellow Bin - Plastic & Packaging / Taromatas,106,11,117,117,0,0,150,33,
+2,metal,Yellow Bin - Metal Packaging / Taromatas,48,6,54,54,0,0,150,96,
+3,glass,Green Bin - Glass / Taromatas,20,0,20,20,0,0,150,130,
+4,ewaste,E-Waste Collection Point / Store Drop-off,54,0,54,54,0,0,150,96,
+5,organic,Orange Bag / Food & Compost Bin,17,10,27,27,0,0,150,123,
+6,municipal,Grey Bin - Mixed Residual Municipal Waste,86,0,86,86,0,0,150,64,
+7,other_reject,Reject Class - Other or Not a Waste Item,0,13,13,13,0,0,150,137,

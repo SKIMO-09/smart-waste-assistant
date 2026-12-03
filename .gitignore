@@ -1,0 +1,34 @@
+# ---------------------------------------------------------------------------
+# Smart Waste-Sorting Assistant
+# ---------------------------------------------------------------------------
+
+# Local data is never committed (photos, sessions, upload staging).
+data/
+
+# Model weights / exports are large binaries; keep the models/ folder itself.
+models/*.pth
+models/*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Outputs are ignored, except the small artefacts we want to keep in git.
+outputs/*
+!outputs/logs/
+!outputs/figures/
+outputs/logs/*
+!outputs/logs/*.csv
+outputs/figures/*
+!outputs/figures/*.png
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,28 @@
+# ---------------------------------------------------------------------------
+# PyTorch (CUDA build) for an NVIDIA RTX 3060 on Windows.
+# Install PyTorch FIRST with the CUDA 12.1 wheel, then install the rest:
+#
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements.txt
+#
+# RTX 3060 (Ampere, sm_86) works with the cu118/cu121/cu124 wheels.
+# Check https://pytorch.org/get-started/locally/ for the current command.
+# Python 3.10+ is required; if PyTorch has no wheel yet for a very new Python
+# release, create the virtualenv with Python 3.11 or 3.12 instead.
+# ---------------------------------------------------------------------------
+timm
+albumentations
+scikit-learn
+pandas
+numpy
+pillow
+imagehash
+matplotlib
+seaborn
+tqdm
+pyyaml
+grad-cam
+onnx
+onnxruntime
+onnxscript
+gradio

@@ -1,0 +1,10 @@
+class_id,class_name,train,val,test,total,imbalance_ratio
+0,paper,93,14,19,126,1.0
+1,plastic,85,21,11,117,1.077
+2,metal,47,1,6,54,2.333
+3,glass,19,1,0,20,6.3
+4,ewaste,54,0,0,54,2.333
+5,organic,14,3,10,27,4.667
+6,municipal,75,11,0,86,1.465
+7,other_reject,0,0,13,13,9.692
+,TOTAL,387,51,59,497,

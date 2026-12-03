@@ -1,0 +1,122 @@
+# ---------------------------------------------------------------------------
+# Smart Waste-Sorting Assistant - canonical label space
+# ---------------------------------------------------------------------------
+# This file is the single source of truth for:
+#   * the 8 training classes and their bin / collection-point descriptions,
+#   * the one-key shortcuts used by src/quick_sorter.py,
+#   * the OneDrive upload folder for each class,
+#   * the mapping from raw OneDrive folder names to canonical class names.
+#
+# `uncertain_review` is a 9th, non-training bucket for photos that cannot be
+# labelled confidently. `other_reject` IS a training class but is kept local
+# only (it is not a real recyclable stream, so we do not upload it).
+# ---------------------------------------------------------------------------
+
+target_per_class: 150
+
+classes:
+  0:
+    name: paper
+    label: "Blue Bin - Paper & Cardboard"
+    key: "1"
+    onedrive_folder: "1. Paper"
+  1:
+    name: plastic
+    label: "Yellow Bin - Plastic & Packaging / Taromatas"
+    key: "2"
+    onedrive_folder: "2. Plastic"
+  2:
+    name: metal
+    label: "Yellow Bin - Metal Packaging / Taromatas"
+    key: "3"
+    onedrive_folder: "3. Metal"
+  3:
+    name: glass
+    label: "Green Bin - Glass / Taromatas"
+    key: "4"
+    onedrive_folder: "4. Glass"
+  4:
+    name: ewaste
+    label: "E-Waste Collection Point / Store Drop-off"
+    key: "5"
+    onedrive_folder: "5. Electronics (e-waste)"
+  5:
+    name: organic
+    label: "Orange Bag / Food & Compost Bin"
+    key: "6"
+    onedrive_folder: "6. Organic waste"
+  6:
+    name: municipal
+    label: "Grey Bin - Mixed Residual Municipal Waste"
+    key: "7"
+    onedrive_folder: "7. Municipal waste"
+  7:
+    name: other_reject
+    label: "Reject Class - Other or Not a Waste Item"
+    key: "8"
+    onedrive_folder: null   # local-only, never uploaded
+
+# Extra bucket, deliberately outside the 8 training classes.
+review_class:
+  name: uncertain_review
+  label: "Uncertain - Manual Review (excluded from training)"
+  key: "9"
+  onedrive_folder: "8. Uncertain_review"
+
+# Raw folder name (inside data/raw_onedrive/) -> canonical class name.
+# Both the plain and the numbered OneDrive folder spellings are accepted.
+raw_folder_map:
+  "Paper": paper
+  "1. Paper": paper
+
+  "Plastic": plastic
+  "2. Plastic": plastic
+
+  "Metal": metal
+  "3. Metal": metal
+
+  "Glass": glass
+  "4. Glass": glass
+
+  "Electronics (e-waste)": ewaste
+  "5. Electronics (e-waste)": ewaste
+
+  "Organic waste": organic
+  "6. Organic waste": organic
+
+  "Municipal waste": municipal
+  "7. Municipal waste": municipal
+  # OneDrive sometimes HTML-escapes ":" in synced folder names.
+  "7. Municipal (general:residual) waste": municipal
+  "7. Municipal (general&#x3a;residual) waste": municipal
+
+# These folders are never picked up as a training class automatically.
+excluded_raw_folders:
+  - "Uncertain_review"
+  - "8. Uncertain_review"
+
+# Optional per-session metadata overrides used by src/prepare_dataset.py.
+# Any session not listed here falls back to location="indoor_mixed",
+# lighting="mixed" and collector parsed from the folder/filename.  Keys are the
+# canonical session ids written to data/processed/metadata.csv.
+session_metadata:
+  teymur_session1:
+    collector: teymur
+    location: indoor_mixed
+    lighting: mixed
+  ayyoub_val:
+    collector: ayyoub
+    location: indoor_mixed
+    lighting: mixed
+  onedrive_team_a_darya:
+    collector: darya
+    location: indoor_mixed
+    lighting: mixed
+  onedrive_team_k_kirill:
+    collector: kirill
+    location: indoor_mixed
+    lighting: mixed
+  onedrive_instructor_seed:
+    collector: instructor
+    location: indoor_mixed
+    lighting: mixed
