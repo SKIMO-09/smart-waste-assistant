@@ -32,3 +32,6 @@ outputs/figures/*
 Thumbs.db
 .vscode/
 .idea/
+
+# Ignore PyTorch training checkpoints
+models/*.pt

@@ -1,0 +1,6 @@
+confidence_threshold: 0.3
+checkpoint_path: models/resnet18_frozen_strong_cosine_stage_frozen_s42_20261204_020324_953370.pt
+img_size: 224
+arch: resnet18
+onnx_fp32_path: models/final_model_fp32.onnx
+onnx_int8_path: models/final_model_int8.onnx
